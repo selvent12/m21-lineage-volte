@@ -1,49 +1,61 @@
-<?xml version="1.0" ?><!--
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
   LineageOS 23.2 for Samsung Galaxy M21 (SM-M215F) with VoLTE.
   Drop this file into .repo/local_manifests/ of a lineage-23.2 checkout.
---><!--
-  Pinned snapshot of m21-volte.xml: exact commits of the tested build
-  lineage-23.2-20261110-UNOFFICIAL-m21 (release m21-volte-20261110).
-  LineageOS android manifest (lineage-23.2) at 9776e518de506f610218c4caa6c1fddff46873af.
+
+  Pinned device-side projects of the tested build
+  lineage-23.2-20261215-UNOFFICIAL-m21 (release m21-volte-20261215).
+  LineageOS android manifest (lineage-23.2) at 34807ee765957d43e81407d7f8cf03fdf77f7009.
+  For every project of the whole tree, use m21-full-20261215.xml instead.
 -->
 <manifest>
-  <remote name="Development" fetch="https://github.com/Exynos9611Development/" revision="lineage-23.2"/>
-  <remote name="los" fetch="https://github.com/LineageOS/" revision="lineage-23.2"/>
-  <remote name="m21volte" fetch="https://github.com/selvent12/" revision="volte"/>
+  <remote name="Development"
+     fetch="https://github.com/Exynos9611Development/"
+     revision="lineage-23.2" />
+  <remote name="los"
+     fetch="https://github.com/LineageOS/"
+     revision="lineage-23.2" />
+  <remote name="m21volte"
+     fetch="https://github.com/selvent12/"
+     revision="volte" />
 
   <!-- Hardware -->
-  <project path="hardware/samsung" name="android_hardware_samsung" remote="m21volte" clone-depth="1" revision="3bad20b8b843653c81f16a09a72e1469b407e7a9"/>
-  <project path="hardware/samsung_slsi/libbt" name="android_hardware_samsung_slsi_libbt" remote="los" clone-depth="1" revision="372d43a231237a8134b2cc4ec6659089e22f4f59"/>
-  <project path="hardware/samsung_slsi/nfc" name="android_hardware_samsung_slsi_nfc" remote="los" clone-depth="1" revision="88490b4408246e6c10ef1a6942844796f66dee5e"/>
-  <project path="hardware/samsung_slsi/scsc_wifibt/wifi_hal" name="android_hardware_samsung_slsi_scsc_wifibt_wifi_hal" remote="los" clone-depth="1" revision="033d40050c5e23120a5dd0612270cb137a16b300"/>
-  <project path="hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_lib" name="android_hardware_samsung_slsi_scsc_wifibt_wpa_supplicant_lib" remote="los" clone-depth="1" revision="cc50f101dff4b4480d810e13bea7bee1754cf01d"/>
-  <project path="hardware/samsung_slsi-linaro/codec2" name="android_hardware_samsung_slsi-linaro_codec2" remote="los" clone-depth="1" revision="11c7da92a458d6e50e8e95c40d90fd2ec475b3d5"/>
-  <project path="hardware/samsung_slsi-linaro/config" name="android_hardware_samsung_slsi-linaro_config" remote="los" clone-depth="1" revision="3626ce714e847cae429883a612d4ec9de79389e7"/>
-  <project path="hardware/samsung_slsi-linaro/exynos" name="android_hardware_samsung_slsi-linaro_exynos" remote="los" clone-depth="1" revision="11fa20fdd7fa165ab82fb903a14198f2e67e9691"/>
-  <project path="hardware/samsung_slsi-linaro/exynos5" name="android_hardware_samsung_slsi-linaro_exynos5" remote="los" clone-depth="1" revision="7a7c982313e0821898ef9c696d3e12da95cfe037"/>
-  <project path="hardware/samsung_slsi-linaro/graphics" name="android_hardware_samsung_slsi-linaro_graphics" remote="los" clone-depth="1" revision="7434937774ed0515758acd5a8109b9dfb3898025"/>
-  <project path="hardware/samsung_slsi-linaro/openmax" name="android_hardware_samsung_slsi-linaro_openmax" remote="los" clone-depth="1" revision="15ab30812af9fe39fff2ae3cd867d7e954c73881"/>
-  <project path="hardware/samsung_slsi-linaro/interfaces" name="android_hardware_samsung_slsi-linaro_interfaces" remote="los" clone-depth="1" revision="a23ed82b3f3859aa9e0207036b0d0e98119b959b"/>
+  <project path="hardware/samsung" name="android_hardware_samsung" remote="m21volte" clone-depth="1" revision="560cc65930a3e1d277f5f2ebc72fe662cf2bb92b" upstream="volte-202612" />
+  <project path="hardware/samsung_slsi/libbt" name="android_hardware_samsung_slsi_libbt" remote="los" clone-depth="1" revision="372d43a231237a8134b2cc4ec6659089e22f4f59" />
+  <project path="hardware/samsung_slsi/nfc" name="android_hardware_samsung_slsi_nfc" remote="los" clone-depth="1" revision="88490b4408246e6c10ef1a6942844796f66dee5e" />
+  <project path="hardware/samsung_slsi/scsc_wifibt/wifi_hal" name="android_hardware_samsung_slsi_scsc_wifibt_wifi_hal" remote="los" clone-depth="1" revision="033d40050c5e23120a5dd0612270cb137a16b300" />
+  <project path="hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_lib" name="android_hardware_samsung_slsi_scsc_wifibt_wpa_supplicant_lib" remote="los" clone-depth="1" revision="cc50f101dff4b4480d810e13bea7bee1754cf01d" />
+  <project path="hardware/samsung_slsi-linaro/codec2" name="android_hardware_samsung_slsi-linaro_codec2" remote="los" clone-depth="1" revision="11c7da92a458d6e50e8e95c40d90fd2ec475b3d5" />
+  <project path="hardware/samsung_slsi-linaro/config" name="android_hardware_samsung_slsi-linaro_config" remote="los" clone-depth="1" revision="3626ce714e847cae429883a612d4ec9de79389e7" />
+  <project path="hardware/samsung_slsi-linaro/exynos" name="android_hardware_samsung_slsi-linaro_exynos" remote="los" clone-depth="1" revision="11fa20fdd7fa165ab82fb903a14198f2e67e9691" />
+  <project path="hardware/samsung_slsi-linaro/exynos5" name="android_hardware_samsung_slsi-linaro_exynos5" remote="los" clone-depth="1" revision="7a7c982313e0821898ef9c696d3e12da95cfe037" />
+  <project path="hardware/samsung_slsi-linaro/graphics" name="android_hardware_samsung_slsi-linaro_graphics" remote="los" clone-depth="1" revision="7434937774ed0515758acd5a8109b9dfb3898025" />
+  <project path="hardware/samsung_slsi-linaro/openmax" name="android_hardware_samsung_slsi-linaro_openmax" remote="los" clone-depth="1" revision="15ab30812af9fe39fff2ae3cd867d7e954c73881" />
+  <project path="hardware/samsung_slsi-linaro/interfaces" name="android_hardware_samsung_slsi-linaro_interfaces" remote="los" clone-depth="1" revision="a23ed82b3f3859aa9e0207036b0d0e98119b959b" />
 
   <!-- Kernel -->
-  <project path="kernel/samsung/universal9611" name="android_kernel_samsung_universal9611" remote="Development" revision="23f87fb36310eee5e8ec5e27a3a0cd089209cbb4" clone-depth="1" upstream="AOSP"/>
+  <project path="kernel/samsung/universal9611" name="android_kernel_samsung_universal9611" remote="Development" clone-depth="1" revision="23f87fb36310eee5e8ec5e27a3a0cd089209cbb4" upstream="AOSP" />
 
   <!-- Device trees (VoLTE changes on branch "volte") -->
-  <project path="device/samsung/universal9611-common" name="android_device_samsung_universal9611-common" remote="m21volte" revision="84d0502980820e42d2e76441c814a06eebd0f095"/>
-  <project path="device/samsung_slsi/sepolicy" name="android_device_samsung_slsi_sepolicy" remote="los" revision="2658c386ceb4f58e78fa0e985d9a8aec073972e7"/>
-  <project path="device/samsung/m21" name="android_device_samsung_m21" remote="m21volte" revision="3e6e10fa004dd2ff07096680965252526b6a2237"/>
+  <project path="device/samsung/universal9611-common" name="android_device_samsung_universal9611-common" remote="m21volte" revision="d290960c8228df125be57e4489f65f9f99194a9d" />
+  <project path="device/samsung_slsi/sepolicy" name="android_device_samsung_slsi_sepolicy" remote="los" revision="2658c386ceb4f58e78fa0e985d9a8aec073972e7" />
+  <project path="device/samsung/m21" name="android_device_samsung_m21" remote="m21volte" revision="3e6e10fa004dd2ff07096680965252526b6a2237" />
 
   <!-- Vendor trees -->
-  <project path="vendor/samsung/universal9611-common" name="android_vendor_samsung_universal9611-common" remote="m21volte" clone-depth="1" revision="f728368f93b9b61a2124548ee5a1999eb48cd3c2"/>
-  <project path="vendor/samsung/m21" name="android_vendor_samsung_m21" remote="m21volte" clone-depth="1" revision="eef05a4510b7e734537f263dd4c83ae1e9561a22"/>
+  <project path="vendor/samsung/universal9611-common" name="android_vendor_samsung_universal9611-common" remote="m21volte" clone-depth="1" revision="f728368f93b9b61a2124548ee5a1999eb48cd3c2" />
+  <project path="vendor/samsung/m21" name="android_vendor_samsung_m21" remote="m21volte" clone-depth="1" revision="eef05a4510b7e734537f263dd4c83ae1e9561a22" />
 
-  <!-- Telephony framework: release 2G for CS USSD -->
-  <remove-project name="LineageOS/android_frameworks_opt_telephony"/>
-  <project path="frameworks/opt/telephony" name="android_frameworks_opt_telephony" remote="m21volte" groups="pdk,sysui-studio" revision="264adcc415e0f0cbe0e16bfc9818e1be2dc2123e"/>
+  <!-- Telephony framework: USSD and SRVCC changes -->
+  <remove-project name="LineageOS/android_frameworks_opt_telephony" />
+  <project path="frameworks/opt/telephony" name="android_frameworks_opt_telephony" remote="m21volte" groups="pdk,sysui-studio" revision="10edab8ac19b04daea73c2e8990a752b3e498c92" upstream="volte-202612" />
+
+  <!-- Telecom: drop a stale audio route message -->
+  <remove-project name="LineageOS/android_packages_services_Telecomm" />
+  <project path="packages/services/Telecomm" name="android_packages_services_Telecomm" remote="m21volte" groups="pdk-cw-fs,pdk-fs" revision="b686a9c6b7a9750d1791a35e40eccaf631d34167" upstream="volte-202612" />
 
   <!-- Open-source IMS stack -->
-  <project path="packages/modules/ImsStack" name="ImsStack" remote="m21volte" revision="c8f842be6bdb908146db3fd8407a2fd5d3b1efe2"/>
-  <remove-project name="platform/packages/modules/ImsMedia"/>
-  <project path="packages/modules/ImsMedia" name="ImsMedia" remote="m21volte" revision="2cfdb286ef9e373e3425625993337cd8ca46c41d"/>
-  <project path="packages/apps/CarrierSettings" name="krazey/CarrierSettings" remote="github" revision="2d00ce6100921547482bb3ecda690ec346d64be2" upstream="main"/>
+  <project path="packages/modules/ImsStack" name="ImsStack" remote="m21volte" revision="a5115e069fcf55ea25c87b2eed0e6ee792412b2d" />
+  <remove-project name="platform/packages/modules/ImsMedia" />
+  <project path="packages/modules/ImsMedia" name="ImsMedia" remote="m21volte" revision="e44a4f7438ba84375cf864f103b60e83a5ce9f4a" />
+  <project path="packages/apps/CarrierSettings" name="krazey/CarrierSettings" remote="github" revision="2d00ce6100921547482bb3ecda690ec346d64be2" upstream="main" />
 </manifest>

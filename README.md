@@ -15,63 +15,75 @@ Tested on Vodafone RO (MCC/MNC 226-01), stock firmware base M215FXXS3CWK1.
 | SMS over IMS, send and receive | works |
 | VoWiFi (Wi-Fi calling) | works |
 | Call audio on earpiece and loudspeaker | clear, good volume |
-| No audio drops mid-call | fixed by ImsLteGuard (see below) |
-| USSD codes | work through a short 2G fallback; VoLTE is unavailable for up to about a minute afterwards |
-| 2G fallback where LTE is weak | automatic (ImsLteGuard), not field-tested |
+| VoLTE stays on 4G with 2G allowed | works since 20261215 through ImsModemBridge (see below); one 2-minute call measured, longer use not yet |
+| Moving from 4G to 2G during a call (SRVCC) | new in 20261215, **not seen on an M21 yet**: testers wanted |
+| USSD codes | work; the phone goes to 2G for the code and comes back by itself |
 | Touch haptics | fixed (were too weak) |
 | Offline charging | works, shows battery percentage |
 | Screen brightness | manual only: the M21 has no light sensor (stock estimated light with the camera) |
 | GPS | works outdoors (first fix ~1 min, no A-GPS); weak indoors, same as stock |
 | Main camera | 12 MP (4000x3000, HAL3 LIMITED); 48 MP mode not available |
 
-### Why ImsLteGuard is needed
+### ImsModemBridge (since 20261215)
 
-The Samsung RIL on this device has no `IRadioIms`, so the modem is never told
-that IMS is registered or that a VoLTE call is running. As a voice-centric
-device it then thinks LTE has no voice service and drops to 2G every few
-minutes, even mid-call. SRVCC cannot happen, so the call goes silent.
+The Samsung RIL on this device has no `IRadioIms`, so the modem was never told
+that IMS is registered or that a VoLTE call is running. It then thought LTE had
+no voice service and dropped to 2G, even mid-call, and the call went silent.
 
-ImsLteGuard (a small privileged app in the device tree) disallows 2G while
-IMS voice is registered over LTE. If LTE is lost for 10 s, or IMS stays
-unregistered for 20 s, it allows 2G again so normal calls still work. It uses
-the `ENABLE_2G` restriction, so the user's preferred network type is left
-alone. Check it with `adb logcat -s ImsLteGuard`.
+ImsModemBridge, ported from the
+[Galaxy S21 build](https://github.com/selvent12/s21-lineage24), tells the modem
+through Samsung's own radio interface about the IMS registration and the
+running calls. The modem can then keep VoLTE on LTE and is expected to hand a
+call over to 2G when LTE gets too weak. The handover works on the S21; on the
+M21 it has not been seen yet. The protocol is described in
+[modem-protocol.md](https://github.com/selvent12/s21-lineage24/blob/main/docs/modem-protocol.md).
+Check it with `adb logcat -s ImsModemBridge`.
 
-Safety rules:
+### ImsLteGuard (now off by default)
 
-- When an emergency call is dialed, 2G is allowed immediately and stays
-  allowed until the call is over, so a circuit-switched emergency call is
-  possible.
-- On every start (boot, crash, SIM change) 2G is allowed first. LTE-only is
-  set again only once IMS voice on LTE is confirmed.
+Builds up to 20261110 worked around the problem with ImsLteGuard, a small app
+that disallowed 2G while IMS voice was registered over LTE. With the bridge it
+should no longer be needed, and it would prevent the handover to 2G, so it is
+off. On the first start after an update it also removes the 2G block left by
+the older builds.
+
+If your calls go silent or drop to 2G, please send a log first, then turn it
+back on:
+
+```bash
+adb shell settings put global ims_lte_guard 1   # 0 turns it off again
+adb reboot
+```
+
+When it is on, it allows 2G again if LTE is lost for 10 s, if IMS stays
+unregistered for 20 s, on every start, for USSD codes and as soon as an
+emergency call is dialed. It will be removed once the handover is confirmed.
 
 ### Not tested
 
 These have **not** been tested on this build. Do not rely on them without
 checking yourself:
 
-- **Emergency calls (112).** The 2G release logic is in place, but no real
-  emergency call was made (test calls to 112 are not allowed).
-- Automatic 2G fallback in an area with weak LTE (2G was only exercised for USSD).
+- **Emergency calls (112).** No real emergency call was made (test calls to 112
+  are not allowed).
+- Moving from 4G to 2G during a call, in an area with weak LTE.
+- Only an incoming VoLTE call and USSD were tested again on 20261215. Outgoing
+  calls, SMS and VoWiFi were tested on earlier builds.
+- Calls through a Bluetooth headset.
+- A clean install of 20261215 (it was installed over 20261110).
 - Operators other than Vodafone RO (Orange, Digi, ...).
 - Roaming, dual-SIM with two active SIMs.
 - Uplink gain (9 dB): judged only by the far end, not measured.
 
 ### USSD
 
-Android sends USSD over the circuit-switched network, which on LTE needs a
-fallback to 2G. Disallowing 2G for VoLTE stability therefore made every code
-fail with "connection problem or invalid MMI code". USSD over IMS was tested
-too, but Vodafone RO rejects it (`Unallocated number`, then `480`).
+Android sends USSD over the circuit-switched network, so the phone leaves LTE
+for the code. Measured on 20261215 (Vodafone RO, `*100#`): first answer after
+5.5 s, menus answered in 2 to 3 s, and VoLTE was registered again about 5 s
+after the last menu. VoLTE is unavailable while a menu is open.
 
-From build 20261108, telephony announces each USSD request to ImsLteGuard. It
-allows 2G at once and keeps it allowed for 30 s after the latest request, so
-menus keep working. If 2G was blocked, the request waits 2 s
-(`persist.radio.imslteguard.ussd_delay_ms`) before being sent.
-
-Side effect: while the phone is on 2G, IMS is down. In one measured run VoLTE
-was unavailable for about 48 s, so incoming calls can be missed during that
-time.
+USSD over IMS was tested too, but Vodafone RO rejects it (`Unallocated number`,
+then `480`).
 
 ### GPS
 
@@ -95,7 +107,9 @@ and ImsMedia adds 6 dB digitally on the downlink.
 
 ## What changed versus upstream
 
-All changes are on branch `volte` of these forks:
+All changes are on branch `volte` of these forks, or `volte-202612` where the
+link says so (rebased on the December sources; the old `volte` branch there
+belongs to the builds up to 20261110):
 
 - [android_device_samsung_universal9611-common](https://github.com/selvent12/android_device_samsung_universal9611-common/commits/volte)
   - IMS integration: switch to ImsStack, telephony config and audio policy
@@ -104,7 +118,9 @@ All changes are on branch `volte` of these forks:
   - Removed an invisible U+200E character from a directory name
   - sepolicy: defined the missing `proc_irq` type
   - Default ImsMedia call gain (`persist.radio.imsmedia.{rx,tx}_gain_db`, 6/9 dB)
-  - ImsLteGuard: keep VoLTE on LTE, fall back to 2G where needed
+  - ImsModemBridge: tell the modem about the IMS registration and calls
+  - ImsLteGuard: keep VoLTE on LTE, fall back to 2G where needed (off by default)
+  - 8 call volume steps, as on stock
   - tinymix on userdebug builds
 - [android_vendor_samsung_universal9611-common](https://github.com/selvent12/android_vendor_samsung_universal9611-common/commits/volte)
   - `libsec-ril.so` without the SMSC nulling patch. With that patch,
@@ -116,16 +132,23 @@ All changes are on branch `volte` of these forks:
   - m21: device overlays now override the common ones. Five m21 values were
     silently shadowed: automatic brightness (shown but useless without a light
     sensor), minimum and doze brightness, and the rounded corner radii
-- [android_hardware_samsung](https://github.com/selvent12/android_hardware_samsung/commits/volte)
+- [android_hardware_samsung](https://github.com/selvent12/android_hardware_samsung/commits/volte-202612)
+  - Radio AIDL: the arguments of `setImsCallList`
   - Vibrator: don't shorten short pulses on ERM motors (weak touch haptics)
-- [android_frameworks_opt_telephony](https://github.com/selvent12/android_frameworks_opt_telephony/commits/volte)
+- [android_frameworks_opt_telephony](https://github.com/selvent12/android_frameworks_opt_telephony/commits/volte-202612)
+  - Ask the modem for the current calls after a handover to 2G
   - Announce circuit-switched USSD requests to ImsLteGuard and wait for 2G
+- [android_packages_services_Telecomm](https://github.com/selvent12/android_packages_services_Telecomm/commits/volte-202612)
+  - Drop a stale audio route message
 - [ImsStack](https://github.com/selvent12/ImsStack/commits/volte)
-  - (A temporary privapp entry for ImsLteGuard was added and reverted; the
-    branch is otherwise upstream)
+  - Ask for one audio frame per packet by default
+  - (A temporary privapp entry for ImsLteGuard was added and reverted; there is
+    no other change)
 - [ImsMedia](https://github.com/selvent12/ImsMedia/commits/volte)
   - Optional per-direction digital gain for call audio, set through
     `persist.radio.imsmedia.rx_gain_db` / `tx_gain_db` (0 to 24 dB)
+  - Stop the playback before the microphone at the end of a call, let the
+    jitter buffer hold a 240 ms packet, keep the player when a stream starts slowly
 
 ## Build
 
@@ -145,14 +168,19 @@ The output is `out/target/product/m21/lineage-23.2-*-UNOFFICIAL-m21.zip`.
 
 ### Reproducible build (pinned)
 
-`m21-volte.xml` follows the `volte`/`main` branches. To rebuild exactly the
-tested build (`lineage-23.2-20261110`), use the pinned snapshot instead, which
-fixes every project to a commit SHA:
+`m21-volte.xml` follows the branches, so it changes over time. To rebuild
+exactly `lineage-23.2-20261215`, use the full manifest, which fixes every
+project of the tree to a commit SHA:
 
 ```bash
-curl -L -o .repo/local_manifests/m21-volte.xml \
-  https://raw.githubusercontent.com/selvent12/m21-lineage-volte/main/m21-volte-pinned.xml
+repo init -u https://github.com/selvent12/m21-lineage-volte.git \
+  -m m21-full-20261215.xml --git-lfs
+repo sync -c --no-clone-bundle --no-tags
 ```
+
+`m21-volte-pinned.xml` fixes only the device-side projects; the rest then comes
+from the current `lineage-23.2` branch. The manifests of older builds are in
+this repository's history.
 
 ## Install
 

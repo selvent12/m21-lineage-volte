@@ -15,7 +15,7 @@
      revision="volte" />
 
   <!-- Hardware -->
-  <project path="hardware/samsung" name="android_hardware_samsung" remote="m21volte" clone-depth="1" />
+  <project path="hardware/samsung" name="android_hardware_samsung" remote="m21volte" revision="volte-202612" clone-depth="1" />
   <project path="hardware/samsung_slsi/libbt" name="android_hardware_samsung_slsi_libbt" remote="los" clone-depth="1" />
   <project path="hardware/samsung_slsi/nfc" name="android_hardware_samsung_slsi_nfc" remote="los" clone-depth="1" />
   <project path="hardware/samsung_slsi/scsc_wifibt/wifi_hal" name="android_hardware_samsung_slsi_scsc_wifibt_wifi_hal" remote="los" clone-depth="1" />
@@ -40,9 +40,13 @@
   <project path="vendor/samsung/universal9611-common" name="android_vendor_samsung_universal9611-common" remote="m21volte" clone-depth="1" />
   <project path="vendor/samsung/m21" name="android_vendor_samsung_m21" remote="m21volte" clone-depth="1" />
 
-  <!-- Telephony framework: release 2G for CS USSD -->
+  <!-- Telephony framework: USSD and SRVCC changes -->
   <remove-project name="LineageOS/android_frameworks_opt_telephony" />
-  <project path="frameworks/opt/telephony" name="android_frameworks_opt_telephony" remote="m21volte" groups="pdk,sysui-studio" />
+  <project path="frameworks/opt/telephony" name="android_frameworks_opt_telephony" remote="m21volte" revision="volte-202612" groups="pdk,sysui-studio" />
+
+  <!-- Telecom: drop a stale audio route message -->
+  <remove-project name="LineageOS/android_packages_services_Telecomm" />
+  <project path="packages/services/Telecomm" name="android_packages_services_Telecomm" remote="m21volte" revision="volte-202612" groups="pdk-cw-fs,pdk-fs" />
 
   <!-- Open-source IMS stack -->
   <project path="packages/modules/ImsStack" name="ImsStack" remote="m21volte" />
