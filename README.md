@@ -6,16 +6,21 @@ ImsMedia, CarrierSettings) instead of Samsung's proprietary IMS.
 
 Tested on Vodafone RO (MCC/MNC 226-01), stock firmware base M215FXXS3CWK1.
 
+> 🛑 **Builds up to 20261215 silently drop emergency alerts** (RO-Alert, cell
+> broadcast). Update to 20261216. No real alert has confirmed the fix yet, so do
+> not rely on this ROM for alerts.
+
 ## Status
 
 | Feature | State |
 |---|---|
 | IMS registration (VoLTE) | works |
 | Calls over IMS, outgoing and incoming (AMR-WB) | work |
+| Emergency alerts (RO-Alert, cell broadcast) | **broken up to 20261215**; fixed in 20261216, not yet confirmed by a real alert |
 | SMS over IMS, send and receive | works |
 | VoWiFi (Wi-Fi calling) | works |
 | Call audio on earpiece and loudspeaker | clear, good volume |
-| VoLTE stays on 4G with 2G allowed | works since 20261215 through ImsModemBridge (see below); one 2-minute call measured, longer use not yet |
+| VoLTE stays on 4G with 2G allowed | works since 20261215 through ImsModemBridge (see below); calls of 2 to 3 minutes measured, longer use not yet |
 | Moving from 4G to 2G during a call (SRVCC) | new in 20261215, **not seen on an M21 yet**: testers wanted |
 | USSD codes | work; the phone goes to 2G for the code and comes back by itself |
 | Touch haptics | fixed (were too weak) |
@@ -23,6 +28,15 @@ Tested on Vodafone RO (MCC/MNC 226-01), stock firmware base M215FXXS3CWK1.
 | Screen brightness | manual only: the M21 has no light sensor (stock estimated light with the camera) |
 | GPS | works outdoors (first fix ~1 min, no A-GPS); weak indoors, same as stock |
 | Main camera | 12 MP (4000x3000, HAL3 LIMITED); 48 MP mode not available |
+
+### Emergency alerts (since 20261216)
+
+The Samsung RIL puts a 4 byte header before every page of an alert. Android did
+not know it and dropped the message (`Unsupported message type 88` in the log).
+Two real RO-Alert messages were lost this way on this phone on 2026-12-15. The
+header is now removed. The same change decoded a made-up alert correctly on a
+Galaxy S21; the M21 logged the same errors and its RIL has the same code. Details are in
+[emergency-alerts.md](https://github.com/selvent12/s21-lineage24/blob/main/docs/emergency-alerts.md).
 
 ### ImsModemBridge (since 20261215)
 
@@ -67,10 +81,11 @@ checking yourself:
 - **Emergency calls (112).** No real emergency call was made (test calls to 112
   are not allowed).
 - Moving from 4G to 2G during a call, in an area with weak LTE.
-- Only an incoming VoLTE call and USSD were tested again on 20261215. Outgoing
-  calls, SMS and VoWiFi were tested on earlier builds.
+- A real emergency alert.
+- Only an incoming VoLTE call was tested again on 20261216, and USSD on
+  20261215. Outgoing calls, SMS and VoWiFi were tested on earlier builds.
 - Calls through a Bluetooth headset.
-- A clean install of 20261215 (it was installed over 20261110).
+- A clean install of 20261216 (it was installed over 20261215).
 - Operators other than Vodafone RO (Orange, Digi, ...).
 - Roaming, dual-SIM with two active SIMs.
 - Uplink gain (9 dB): judged only by the far end, not measured.
@@ -105,6 +120,13 @@ HAL routes as a VoIP call (`MODE_IN_COMMUNICATION`) without the modem's call
 tuning. The earpiece analog gain is raised to the CP-call level in the mixer,
 and ImsMedia adds 6 dB digitally on the downlink.
 
+Since 20261216 the jitter buffer follows sudden changes of the delay. Before, it
+could drop all the voice for about 2 seconds although the network lost nothing.
+In two test calls from the same S21 the phone dropped 233 of 6655 frames with
+the first attempt of this fix and 20 of 8531 with the final one. Lost frames in
+HD calls are now hidden instead of leaving a hard gap. At the end of each call
+the log has a line `[Stop] concealed frames[..], underruns[..]`.
+
 ## What changed versus upstream
 
 All changes are on branch `volte` of these forks, or `volte-202612` where the
@@ -137,6 +159,7 @@ belongs to the builds up to 20261110):
   - Vibrator: don't shorten short pulses on ERM motors (weak touch haptics)
 - [android_frameworks_opt_telephony](https://github.com/selvent12/android_frameworks_opt_telephony/commits/volte-202612)
   - Ask the modem for the current calls after a handover to 2G
+  - Remove the Samsung header from cell broadcast messages
   - Announce circuit-switched USSD requests to ImsLteGuard and wait for 2G
 - [android_packages_services_Telecomm](https://github.com/selvent12/android_packages_services_Telecomm/commits/volte-202612)
   - Drop a stale audio route message
@@ -149,6 +172,7 @@ belongs to the builds up to 20261110):
     `persist.radio.imsmedia.rx_gain_db` / `tx_gain_db` (0 to 24 dB)
   - Stop the playback before the microphone at the end of a call, let the
     jitter buffer hold a 240 ms packet, keep the player when a stream starts slowly
+  - Follow changes of the delay instead of dropping the voice, hide lost frames
 
 ## Build
 
@@ -169,12 +193,12 @@ The output is `out/target/product/m21/lineage-23.2-*-UNOFFICIAL-m21.zip`.
 ### Reproducible build (pinned)
 
 `m21-volte.xml` follows the branches, so it changes over time. To rebuild
-exactly `lineage-23.2-20261215`, use the full manifest, which fixes every
+exactly `lineage-23.2-20261216`, use the full manifest, which fixes every
 project of the tree to a commit SHA:
 
 ```bash
 repo init -u https://github.com/selvent12/m21-lineage-volte.git \
-  -m m21-full-20261215.xml --git-lfs
+  -m m21-full-20261216.xml --git-lfs
 repo sync -c --no-clone-bundle --no-tags
 ```
 

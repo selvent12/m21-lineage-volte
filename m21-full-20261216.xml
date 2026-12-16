@@ -95,7 +95,7 @@
   <project name="LineageOS/android_frameworks_base" path="frameworks/base" revision="9267ac4a5fd7a2480466c486f956b5c1698b147d" upstream="refs/heads/lineage-23.2" dest-branch="refs/heads/lineage-23.2" groups="pdk-cw-fs,pdk-fs,sysui-studio"/>
   <project name="LineageOS/android_frameworks_libs_systemui" path="frameworks/libs/systemui" revision="f33cffb935cf4f1a0a27bb3178aa1cf4621efc70" upstream="refs/heads/lineage-23.2" dest-branch="refs/heads/lineage-23.2" groups="pdk-cw-fs,pdk-fs,sysui-studio"/>
   <project name="LineageOS/android_frameworks_native" path="frameworks/native" revision="ac70bee677d41be737bfffb380a2a5b6e290324f" upstream="refs/heads/lineage-23.2" dest-branch="refs/heads/lineage-23.2" groups="pdk"/>
-  <project name="android_frameworks_opt_telephony" remote="m21volte" upstream="volte-202612" path="frameworks/opt/telephony" revision="10edab8ac19b04daea73c2e8990a752b3e498c92" groups="pdk,sysui-studio"/>
+  <project name="android_frameworks_opt_telephony" remote="m21volte" upstream="volte-202612" path="frameworks/opt/telephony" revision="dff1f0bc0c759b9c2fba09b3d777d80068d9f461" groups="pdk,sysui-studio"/>
   <project name="LineageOS/android_hardware_broadcom_libbt" path="hardware/broadcom/libbt" revision="07055459091e7a31c9fdbcb1568b7f302dd0530b" upstream="refs/heads/lineage-23.2" dest-branch="refs/heads/lineage-23.2" groups="pdk"/>
   <project name="LineageOS/android_hardware_broadcom_wlan" path="hardware/broadcom/wlan" revision="9d0b2df7c51f88ba5ed8a21925423e6b076e1a2e" upstream="refs/heads/lineage-23.2" dest-branch="refs/heads/lineage-23.2" groups="broadcom_wlan,pdk"/>
   <project name="LineageOS/android_hardware_google_camera" path="hardware/google/camera" revision="a116dcbcdcad511800f285a8a457f6290a73124f" upstream="refs/heads/lineage-23.2" dest-branch="refs/heads/lineage-23.2" groups="pdk"/>
@@ -394,7 +394,7 @@
   <project name="kernel/prebuilts/mainline/x86-64" path="kernel/prebuilts/mainline/x86_64" remote="aosp" revision="51a4241eb8c63ce034bfcd798d8dff8eaa8325d0" upstream="refs/tags/android-16.0.0_r4" dest-branch="refs/tags/android-16.0.0_r4" groups="pdk" clone-depth="1"/>
   <project name="kernel/tests" remote="aosp" revision="c550bdf8807d1f1bb8233ae05a895e15149a324d" upstream="refs/tags/android-16.0.0_r4" dest-branch="refs/tags/android-16.0.0_r4" groups="pdk,vts"/>
   <project name="krazey/CarrierSettings" path="packages/apps/CarrierSettings" revision="2d00ce6100921547482bb3ecda690ec346d64be2" upstream="main" dest-branch="main" groups="local::common"/>
-  <project name="ImsMedia" remote="m21volte" upstream="volte" path="packages/modules/ImsMedia" revision="e44a4f7438ba84375cf864f103b60e83a5ce9f4a" groups="local::common"/>
+  <project name="ImsMedia" remote="m21volte" upstream="volte" path="packages/modules/ImsMedia" revision="cbd642b3a3f5147b71b585dc4c0a13c178821aa6" groups="local::common"/>
   <project name="ImsStack" remote="m21volte" upstream="volte" path="packages/modules/ImsStack" revision="a5115e069fcf55ea25c87b2eed0e6ee792412b2d" groups="local::common"/>
   <project name="platform/bootable/libbootloader" path="bootable/libbootloader" remote="aosp" revision="f5c2adc7dbe605a3f9abaa650679f108ac1a9b49" upstream="refs/tags/android-16.0.0_r4" dest-branch="refs/tags/android-16.0.0_r4" groups="pdk,vts"/>
   <project name="platform/build/blueprint" path="build/blueprint" remote="aosp" revision="c39c8a4c103f1393f015a5befa7726f0c14c9bc2" upstream="refs/tags/android-16.0.0_r4" dest-branch="refs/tags/android-16.0.0_r4" groups="pdk,tradefed"/>

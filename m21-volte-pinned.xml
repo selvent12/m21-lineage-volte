@@ -47,7 +47,7 @@
 
   <!-- Telephony framework: USSD and SRVCC changes -->
   <remove-project name="LineageOS/android_frameworks_opt_telephony" />
-  <project path="frameworks/opt/telephony" name="android_frameworks_opt_telephony" remote="m21volte" groups="pdk,sysui-studio" revision="10edab8ac19b04daea73c2e8990a752b3e498c92" upstream="volte-202612" />
+  <project path="frameworks/opt/telephony" name="android_frameworks_opt_telephony" remote="m21volte" groups="pdk,sysui-studio" revision="dff1f0bc0c759b9c2fba09b3d777d80068d9f461" upstream="volte-202612" />
 
   <!-- Telecom: drop a stale audio route message -->
   <remove-project name="LineageOS/android_packages_services_Telecomm" />
@@ -56,6 +56,6 @@
   <!-- Open-source IMS stack -->
   <project path="packages/modules/ImsStack" name="ImsStack" remote="m21volte" revision="a5115e069fcf55ea25c87b2eed0e6ee792412b2d" />
   <remove-project name="platform/packages/modules/ImsMedia" />
-  <project path="packages/modules/ImsMedia" name="ImsMedia" remote="m21volte" revision="e44a4f7438ba84375cf864f103b60e83a5ce9f4a" />
+  <project path="packages/modules/ImsMedia" name="ImsMedia" remote="m21volte" revision="cbd642b3a3f5147b71b585dc4c0a13c178821aa6" />
   <project path="packages/apps/CarrierSettings" name="krazey/CarrierSettings" remote="github" revision="2d00ce6100921547482bb3ecda690ec346d64be2" upstream="main" />
 </manifest>
