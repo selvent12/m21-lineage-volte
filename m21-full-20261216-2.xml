@@ -394,7 +394,7 @@
   <project name="kernel/prebuilts/mainline/x86-64" path="kernel/prebuilts/mainline/x86_64" remote="aosp" revision="51a4241eb8c63ce034bfcd798d8dff8eaa8325d0" upstream="refs/tags/android-16.0.0_r4" dest-branch="refs/tags/android-16.0.0_r4" groups="pdk" clone-depth="1"/>
   <project name="kernel/tests" remote="aosp" revision="c550bdf8807d1f1bb8233ae05a895e15149a324d" upstream="refs/tags/android-16.0.0_r4" dest-branch="refs/tags/android-16.0.0_r4" groups="pdk,vts"/>
   <project name="krazey/CarrierSettings" path="packages/apps/CarrierSettings" revision="2d00ce6100921547482bb3ecda690ec346d64be2" upstream="main" dest-branch="main" groups="local::common"/>
-  <project name="ImsMedia" remote="m21volte" upstream="volte" path="packages/modules/ImsMedia" revision="cbd642b3a3f5147b71b585dc4c0a13c178821aa6" groups="local::common"/>
+  <project name="ImsMedia" remote="m21volte" upstream="volte" path="packages/modules/ImsMedia" revision="9e68c87f3fd714b2dba01c549887135df6d3d12e" groups="local::common"/>
   <project name="ImsStack" remote="m21volte" upstream="volte" path="packages/modules/ImsStack" revision="a5115e069fcf55ea25c87b2eed0e6ee792412b2d" groups="local::common"/>
   <project name="platform/bootable/libbootloader" path="bootable/libbootloader" remote="aosp" revision="f5c2adc7dbe605a3f9abaa650679f108ac1a9b49" upstream="refs/tags/android-16.0.0_r4" dest-branch="refs/tags/android-16.0.0_r4" groups="pdk,vts"/>
   <project name="platform/build/blueprint" path="build/blueprint" remote="aosp" revision="c39c8a4c103f1393f015a5befa7726f0c14c9bc2" upstream="refs/tags/android-16.0.0_r4" dest-branch="refs/tags/android-16.0.0_r4" groups="pdk,tradefed"/>

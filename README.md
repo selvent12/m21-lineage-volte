@@ -82,10 +82,10 @@ checking yourself:
   are not allowed).
 - Moving from 4G to 2G during a call, in an area with weak LTE.
 - A real emergency alert.
-- Only an incoming VoLTE call was tested again on 20261216, and USSD on
+- Only an incoming VoLTE call was tested again on 20261216-2, and USSD on
   20261215. Outgoing calls, SMS and VoWiFi were tested on earlier builds.
 - Calls through a Bluetooth headset.
-- A clean install of 20261216 (it was installed over 20261215).
+- A clean install of 20261216-2 (it was installed over an earlier build).
 - Operators other than Vodafone RO (Orange, Digi, ...).
 - Roaming, dual-SIM with two active SIMs.
 - Uplink gain (9 dB): judged only by the far end, not measured.
@@ -120,10 +120,11 @@ HAL routes as a VoIP call (`MODE_IN_COMMUNICATION`) without the modem's call
 tuning. The earpiece analog gain is raised to the CP-call level in the mixer,
 and ImsMedia adds 6 dB digitally on the downlink.
 
-Since 20261216 the jitter buffer follows sudden changes of the delay. Before, it
-could drop all the voice for about 2 seconds although the network lost nothing.
-In two test calls from the same S21 the phone dropped 233 of 6655 frames with
-the first attempt of this fix and 20 of 8531 with the final one. Lost frames in
+Since 20261216-2 the jitter buffer adapts to connections that stop and start, and
+to sudden changes of the delay. Before, the phone could drop much of the voice, or
+all of it for about 2 seconds, although the network lost nothing. In a test call
+with such a connection it dropped 64 of 4731 frames, about 40 of them in the first
+seconds. Lost frames in
 HD calls are now hidden instead of leaving a hard gap. At the end of each call
 the log has a line `[Stop] concealed frames[..], underruns[..]`.
 
@@ -172,7 +173,7 @@ belongs to the builds up to 20261110):
     `persist.radio.imsmedia.rx_gain_db` / `tx_gain_db` (0 to 24 dB)
   - Stop the playback before the microphone at the end of a call, let the
     jitter buffer hold a 240 ms packet, keep the player when a stream starts slowly
-  - Follow changes of the delay instead of dropping the voice, hide lost frames
+  - Adapt the delay to the connection instead of dropping the voice, hide lost frames
 
 ## Build
 
@@ -193,12 +194,12 @@ The output is `out/target/product/m21/lineage-23.2-*-UNOFFICIAL-m21.zip`.
 ### Reproducible build (pinned)
 
 `m21-volte.xml` follows the branches, so it changes over time. To rebuild
-exactly `lineage-23.2-20261216`, use the full manifest, which fixes every
+exactly `lineage-23.2-20261216-2`, use the full manifest, which fixes every
 project of the tree to a commit SHA:
 
 ```bash
 repo init -u https://github.com/selvent12/m21-lineage-volte.git \
-  -m m21-full-20261216.xml --git-lfs
+  -m m21-full-20261216-2.xml --git-lfs
 repo sync -c --no-clone-bundle --no-tags
 ```
 

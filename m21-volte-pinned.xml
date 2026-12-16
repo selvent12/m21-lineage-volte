@@ -56,6 +56,6 @@
   <!-- Open-source IMS stack -->
   <project path="packages/modules/ImsStack" name="ImsStack" remote="m21volte" revision="a5115e069fcf55ea25c87b2eed0e6ee792412b2d" />
   <remove-project name="platform/packages/modules/ImsMedia" />
-  <project path="packages/modules/ImsMedia" name="ImsMedia" remote="m21volte" revision="cbd642b3a3f5147b71b585dc4c0a13c178821aa6" />
+  <project path="packages/modules/ImsMedia" name="ImsMedia" remote="m21volte" revision="9e68c87f3fd714b2dba01c549887135df6d3d12e" />
   <project path="packages/apps/CarrierSettings" name="krazey/CarrierSettings" remote="github" revision="2d00ce6100921547482bb3ecda690ec346d64be2" upstream="main" />
 </manifest>
