@@ -20,7 +20,7 @@ Tested on Vodafone RO (MCC/MNC 226-01), stock firmware base M215FXXS3CWK1.
 | Two active SIMs | calls work on both since 20261217 (see below) |
 | SMS over IMS, send and receive | works |
 | VoWiFi (Wi-Fi calling) | works |
-| Call audio on earpiece and loudspeaker | clear, good volume |
+| Call audio on earpiece and loudspeaker | Samsung's own call tuning since 20261217-2 (see below); earlier builds distort the voice at high volume |
 | VoLTE stays on 4G with 2G allowed | works since 20261215 through ImsModemBridge (see below); calls of 2 to 3 minutes measured, longer use not yet |
 | Moving from 4G to 2G during a call (SRVCC) | new in 20261215, **not seen on an M21 yet**: testers wanted |
 | USSD codes | work; the phone goes to 2G for the code and comes back by itself |
@@ -99,15 +99,16 @@ checking yourself:
   are not allowed).
 - Moving from 4G to 2G during a call, in an area with weak LTE.
 - A real emergency alert.
-- On 20261217 these were tested again: incoming calls over Wi-Fi, 4G and 2G and an
-  outgoing 4G call from SIM 2, all shorter than 30 seconds. SMS was tested on
-  earlier builds, USSD last on 20261215.
+- On 20261217-2 only two incoming HD calls over Wi-Fi were checked. Outgoing
+  calls, 4G and 2G calls and two SIMs were tested on 20261217, SMS on earlier
+  builds, USSD last on 20261215.
+- A 2G call right after an HD call, calls in apps such as WhatsApp.
 - Calls on both SIMs at the same time, NFC payments.
 - Calls through a Bluetooth headset.
-- A clean install of 20261217 (it was installed over an earlier build).
+- A clean install of 20261217-2 (it was installed over an earlier build).
 - Operators other than Vodafone RO (Orange, Digi, ...).
 - Roaming.
-- Uplink gain (9 dB): judged only by the far end, not measured.
+- Microphone gain (3 dB): judged only by ear at the far end, not measured.
 
 ### USSD
 
@@ -134,10 +135,27 @@ about a minute instead of seconds.
 
 ### Call audio
 
-ImsMedia runs call audio on the application processor, which Samsung's audio
-HAL routes as a VoIP call (`MODE_IN_COMMUNICATION`) without the modem's call
-tuning. The earpiece analog gain is raised to the CP-call level in the mixer,
-and ImsMedia adds 6 dB digitally on the downlink.
+ImsMedia runs call audio on the application processor. Up to build 20261217
+Samsung's voice processing (DiamondVoice) was off, because its tuning file was
+missing, and plain digital gain replaced it: 6 dB for the earpiece and the
+loudspeaker, 9 dB for the microphone. At full volume the voice was distorted on
+the earpiece, and the other side could hear a clipped voice.
+
+Since 20261217-2:
+
+- `APDV_Params.bin` and `libsamsungDiamondVoice.so` come from the stock firmware
+  of the M21. The library used before is from a Galaxy A51 and needs another
+  format of the tuning file.
+- ImsModemBridge tells the audio HAL about IMS calls and the bandwidth of the
+  codec. The HAL then uses the tuning for operator calls (`VOWIFI_NB`/`VOWIFI_WB`)
+  instead of the quieter one for VoIP apps. The same method is used on the
+  [Galaxy S21](https://github.com/selvent12/s21-lineage24/blob/main/docs/call-volume.md).
+- The digital gain is 3 dB in both directions, chosen by ear.
+- When the loudspeaker is turned on or off, the voice goes on at once. Before, it
+  was played up to half a second late for about 20 seconds.
+
+Calls in apps such as WhatsApp now use Samsung's tuning for VoIP apps. This is
+not tested.
 
 Since 20261216-2 the jitter buffer adapts to connections that stop and start, and
 to sudden changes of the delay. Before, the phone could drop much of the voice, or
@@ -160,17 +178,20 @@ belongs to the builds up to 20261110):
   - CarrierSettings as standalone package, as the ImsStack README describes
   - Removed an invisible U+200E character from a directory name
   - sepolicy: defined the missing `proc_irq` type
-  - Default ImsMedia call gain (`persist.radio.imsmedia.{rx,tx}_gain_db`, 6/9 dB)
-  - ImsModemBridge: tell the modem about the IMS registration and calls
+  - Default ImsMedia call gain (`persist.radio.imsmedia.{rx,tx}_gain_db`, 3/3 dB)
+  - ImsModemBridge: tell the modem about the IMS registration and calls, and the
+    audio HAL about the calls
   - ImsLteGuard: keep VoLTE on LTE, fall back to 2G where needed (off by default)
   - 8 call volume steps, as on stock
   - tinymix on userdebug builds
 - [android_vendor_samsung_universal9611-common](https://github.com/selvent12/android_vendor_samsung_universal9611-common/commits/volte)
   - `libsec-ril.so` without the SMSC nulling patch. With that patch,
     `GET_SMSC_ADDRESS` returns an empty string and SMS over IMS fails.
+  - `libsamsungDiamondVoice.so` from the M21 firmware M215FXXS3CWK1
 - [android_device_samsung_m21](https://github.com/selvent12/android_device_samsung_m21/commits/volte)
   and [android_vendor_samsung_m21](https://github.com/selvent12/android_vendor_samsung_m21/commits/volte)
   - Import the `hardware/samsung` Soong namespace (libteecl)
+  - `APDV_Params.bin`, the tuning of the voice processing, from M215FXXS3CWK1
   - m21: earpiece gain for VoIP/IMS calls at CP-call level
   - m21: pass the answer of the NFC chip to the HAL, so it doesn't write the
     firmware again at every start
@@ -197,6 +218,7 @@ belongs to the builds up to 20261110):
     jitter buffer hold a 240 ms packet, keep the player when a stream starts slowly
   - Adapt the delay to the connection instead of dropping the voice, hide lost frames,
     keep the jitter buffer within its limits
+  - Skip the voice that piled up while the output device changed
 
 ## Build
 
@@ -217,12 +239,12 @@ The output is `out/target/product/m21/lineage-23.2-*-UNOFFICIAL-m21.zip`.
 ### Reproducible build (pinned)
 
 `m21-volte.xml` follows the branches, so it changes over time. To rebuild
-exactly `lineage-23.2-20261217`, use the full manifest, which fixes every
+exactly `lineage-23.2-20261217-2`, use the full manifest, which fixes every
 project of the tree to a commit SHA:
 
 ```bash
 repo init -u https://github.com/selvent12/m21-lineage-volte.git \
-  -m m21-full-20261217.xml --git-lfs
+  -m m21-full-20261217-2.xml --git-lfs
 repo sync -c --no-clone-bundle --no-tags
 ```
 
@@ -245,8 +267,8 @@ this repository's history.
 ImsMedia reads the gains when a call's audio starts:
 
 ```bash
-adb shell setprop persist.radio.imsmedia.rx_gain_db 6   # what you hear (default 6)
-adb shell setprop persist.radio.imsmedia.tx_gain_db 6   # what the other side hears
+adb shell setprop persist.radio.imsmedia.rx_gain_db 3   # what you hear (default 3; 6 distorts)
+adb shell setprop persist.radio.imsmedia.tx_gain_db 3   # what the other side hears (default 3)
 ```
 
 ## Credits

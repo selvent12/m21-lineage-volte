@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Every project of lineage-23.2-20261217-UNOFFICIAL-m21 at the exact commit of the build.
-  repo init -u https://github.com/selvent12/m21-lineage-volte.git -m m21-full-20261217.xml
+  Every project of lineage-23.2-20261217-2-UNOFFICIAL-m21 at the exact commit of the build.
+  repo init -u https://github.com/selvent12/m21-lineage-volte.git -m m21-full-20261217-2.xml
 -->
 <manifest>
   <remote name="Development" fetch="https://github.com/Exynos9611Development/" revision="lineage-23.2"/>
@@ -343,9 +343,9 @@
   <project name="LineageOS/mirror" path="lineage/mirror" revision="7e4f5fb351ae4f8a19e737f6e927ddde3534d10e" upstream="main" dest-branch="main" groups="infra"/>
   <project name="LineageOS/scripts" path="lineage/scripts" revision="9db5ac18d38df833e00eb70a981b855132c6b6b1" upstream="main" dest-branch="main" groups="tools"/>
   <project name="LineageOS/www" path="lineage/website" revision="078b6689a3ce6c41423a8fa60379aa1283850233" upstream="main" dest-branch="main" groups="infra"/>
-  <project name="android_device_samsung_m21" remote="m21volte" upstream="volte" path="device/samsung/m21" revision="6164808342cc11093fa2e9ab60f4818ab6b5d754" groups="local::common"/>
+  <project name="android_device_samsung_m21" remote="m21volte" upstream="volte" path="device/samsung/m21" revision="b7972a2a3bd0090f49185ef1a2c33076a1c8f5c5" groups="local::common"/>
   <project name="android_device_samsung_slsi_sepolicy" path="device/samsung_slsi/sepolicy" remote="los" revision="2658c386ceb4f58e78fa0e985d9a8aec073972e7" upstream="lineage-23.2" dest-branch="lineage-23.2" groups="local::common"/>
-  <project name="android_device_samsung_universal9611-common" remote="m21volte" upstream="volte" path="device/samsung/universal9611-common" revision="d290960c8228df125be57e4489f65f9f99194a9d" groups="local::common"/>
+  <project name="android_device_samsung_universal9611-common" remote="m21volte" upstream="volte" path="device/samsung/universal9611-common" revision="903e94220bfb55e2c9de7dbbf49079f34935bdc7" groups="local::common"/>
   <project name="android_hardware_samsung" remote="m21volte" upstream="volte-202612" path="hardware/samsung" revision="560cc65930a3e1d277f5f2ebc72fe662cf2bb92b" groups="local::common" clone-depth="1"/>
   <project name="android_hardware_samsung_slsi-linaro_codec2" path="hardware/samsung_slsi-linaro/codec2" remote="los" revision="11c7da92a458d6e50e8e95c40d90fd2ec475b3d5" upstream="lineage-23.2" dest-branch="lineage-23.2" groups="local::common" clone-depth="1"/>
   <project name="android_hardware_samsung_slsi-linaro_config" path="hardware/samsung_slsi-linaro/config" remote="los" revision="3626ce714e847cae429883a612d4ec9de79389e7" upstream="lineage-23.2" dest-branch="lineage-23.2" groups="local::common" clone-depth="1"/>
@@ -359,8 +359,8 @@
   <project name="android_hardware_samsung_slsi_scsc_wifibt_wifi_hal" path="hardware/samsung_slsi/scsc_wifibt/wifi_hal" remote="los" revision="033d40050c5e23120a5dd0612270cb137a16b300" upstream="lineage-23.2" dest-branch="lineage-23.2" groups="local::common" clone-depth="1"/>
   <project name="android_hardware_samsung_slsi_scsc_wifibt_wpa_supplicant_lib" path="hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_lib" remote="los" revision="cc50f101dff4b4480d810e13bea7bee1754cf01d" upstream="lineage-23.2" dest-branch="lineage-23.2" groups="local::common" clone-depth="1"/>
   <project name="android_kernel_samsung_universal9611" path="kernel/samsung/universal9611" remote="Development" revision="23f87fb36310eee5e8ec5e27a3a0cd089209cbb4" upstream="AOSP" dest-branch="AOSP" groups="local::common" clone-depth="1"/>
-  <project name="android_vendor_samsung_m21" remote="m21volte" upstream="volte" path="vendor/samsung/m21" revision="eef05a4510b7e734537f263dd4c83ae1e9561a22" groups="local::common" clone-depth="1"/>
-  <project name="android_vendor_samsung_universal9611-common" remote="m21volte" upstream="volte" path="vendor/samsung/universal9611-common" revision="f728368f93b9b61a2124548ee5a1999eb48cd3c2" groups="local::common" clone-depth="1"/>
+  <project name="android_vendor_samsung_m21" remote="m21volte" upstream="volte" path="vendor/samsung/m21" revision="3b6daf9a87f82bc7c2c9a6c0ec44e1ed34cf2cd3" groups="local::common" clone-depth="1"/>
+  <project name="android_vendor_samsung_universal9611-common" remote="m21volte" upstream="volte" path="vendor/samsung/universal9611-common" revision="db517304e69f09b5bcccd8af4ca71959da5e69fa" groups="local::common" clone-depth="1"/>
   <project name="device/common" remote="aosp" revision="9e48dd8859c3eb6b911bcc9d1ce48a4278bd03f5" upstream="refs/tags/android-16.0.0_r4" dest-branch="refs/tags/android-16.0.0_r4" groups="pdk,pdk-cw-fs"/>
   <project name="device/generic/arm64" remote="aosp" revision="71380158d818de918338e34a9cb72316fe3cfa4e" upstream="refs/tags/android-16.0.0_r4" dest-branch="refs/tags/android-16.0.0_r4" groups="pdk"/>
   <project name="device/generic/armv7-a-neon" remote="aosp" revision="16a9691b5110e717ddda86bfe80c569476d6b652" upstream="refs/tags/android-16.0.0_r4" dest-branch="refs/tags/android-16.0.0_r4" groups="pdk"/>
@@ -394,7 +394,7 @@
   <project name="kernel/prebuilts/mainline/x86-64" path="kernel/prebuilts/mainline/x86_64" remote="aosp" revision="51a4241eb8c63ce034bfcd798d8dff8eaa8325d0" upstream="refs/tags/android-16.0.0_r4" dest-branch="refs/tags/android-16.0.0_r4" groups="pdk" clone-depth="1"/>
   <project name="kernel/tests" remote="aosp" revision="c550bdf8807d1f1bb8233ae05a895e15149a324d" upstream="refs/tags/android-16.0.0_r4" dest-branch="refs/tags/android-16.0.0_r4" groups="pdk,vts"/>
   <project name="krazey/CarrierSettings" path="packages/apps/CarrierSettings" revision="2d00ce6100921547482bb3ecda690ec346d64be2" upstream="main" dest-branch="main" groups="local::common"/>
-  <project name="ImsMedia" remote="m21volte" upstream="volte" path="packages/modules/ImsMedia" revision="98e928eebf970d906809a6cf60ba5a720ca07271" groups="local::common"/>
+  <project name="ImsMedia" remote="m21volte" upstream="volte" path="packages/modules/ImsMedia" revision="1a3bbd6c16b6140ee875c1b9da246730f13165f2" groups="local::common"/>
   <project name="ImsStack" remote="m21volte" upstream="volte" path="packages/modules/ImsStack" revision="15809a51cea02f581f83d46a974ca6084e7e66b2" groups="local::common"/>
   <project name="platform/bootable/libbootloader" path="bootable/libbootloader" remote="aosp" revision="f5c2adc7dbe605a3f9abaa650679f108ac1a9b49" upstream="refs/tags/android-16.0.0_r4" dest-branch="refs/tags/android-16.0.0_r4" groups="pdk,vts"/>
   <project name="platform/build/blueprint" path="build/blueprint" remote="aosp" revision="c39c8a4c103f1393f015a5befa7726f0c14c9bc2" upstream="refs/tags/android-16.0.0_r4" dest-branch="refs/tags/android-16.0.0_r4" groups="pdk,tradefed"/>
