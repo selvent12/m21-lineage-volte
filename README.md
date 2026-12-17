@@ -7,7 +7,7 @@ ImsMedia, CarrierSettings) instead of Samsung's proprietary IMS.
 Tested on Vodafone RO (MCC/MNC 226-01), stock firmware base M215FXXS3CWK1.
 
 > 🛑 **Builds up to 20261215 silently drop emergency alerts** (RO-Alert, cell
-> broadcast). Update to 20261216. No real alert has confirmed the fix yet, so do
+> broadcast). Update to the latest build. No real alert has confirmed the fix yet, so do
 > not rely on this ROM for alerts.
 
 ## Status
@@ -17,6 +17,7 @@ Tested on Vodafone RO (MCC/MNC 226-01), stock firmware base M215FXXS3CWK1.
 | IMS registration (VoLTE) | works |
 | Calls over IMS, outgoing and incoming (AMR-WB) | work |
 | Emergency alerts (RO-Alert, cell broadcast) | **broken up to 20261215**; fixed in 20261216, not yet confirmed by a real alert |
+| Two active SIMs | calls work on both since 20261217 (see below) |
 | SMS over IMS, send and receive | works |
 | VoWiFi (Wi-Fi calling) | works |
 | Call audio on earpiece and loudspeaker | clear, good volume |
@@ -24,6 +25,7 @@ Tested on Vodafone RO (MCC/MNC 226-01), stock firmware base M215FXXS3CWK1.
 | Moving from 4G to 2G during a call (SRVCC) | new in 20261215, **not seen on an M21 yet**: testers wanted |
 | USSD codes | work; the phone goes to 2G for the code and comes back by itself |
 | Touch haptics | fixed (were too weak) |
+| NFC | starts in about 2 s since 20261217 (see below); cards are detected, payments not tested |
 | Offline charging | works, shows battery percentage |
 | Screen brightness | manual only: the M21 has no light sensor (stock estimated light with the camera) |
 | GPS | works outdoors (first fix ~1 min, no A-GPS); weak indoors, same as stock |
@@ -73,6 +75,21 @@ When it is on, it allows 2G again if LTE is lost for 10 s, if IMS stays
 unregistered for 20 s, on every start, for USSD codes and as soon as an
 emergency call is dialed. It will be removed once the handover is confirmed.
 
+### Two SIMs (since 20261217)
+
+With two SIMs, slot 2 could register with the network while Android was never
+told. Calls from that SIM then went over 2G. The cause is a race when the IMS
+service of a slot restarts quickly. On 20261217 both SIMs registered over Wi-Fi
+and over 4G, and calls worked on both. The race itself was not caught again in
+the tests, so please report a SIM that stays without VoLTE.
+
+### NFC (since 20261217)
+
+Earlier builds rewrote the firmware of the NFC chip at every NFC start. The start
+then often hung for 90 seconds and the NFC service was restarted, up to 4 times
+per boot. The HAL now gets the answer of the chip that it needs to see the right
+firmware version.
+
 ### Not tested
 
 These have **not** been tested on this build. Do not rely on them without
@@ -82,12 +99,14 @@ checking yourself:
   are not allowed).
 - Moving from 4G to 2G during a call, in an area with weak LTE.
 - A real emergency alert.
-- Only an incoming VoLTE call was tested again on 20261216-2, and USSD on
-  20261215. Outgoing calls, SMS and VoWiFi were tested on earlier builds.
+- On 20261217 these were tested again: incoming calls over Wi-Fi, 4G and 2G and an
+  outgoing 4G call from SIM 2, all shorter than 30 seconds. SMS was tested on
+  earlier builds, USSD last on 20261215.
+- Calls on both SIMs at the same time, NFC payments.
 - Calls through a Bluetooth headset.
-- A clean install of 20261216-2 (it was installed over an earlier build).
+- A clean install of 20261217 (it was installed over an earlier build).
 - Operators other than Vodafone RO (Orange, Digi, ...).
-- Roaming, dual-SIM with two active SIMs.
+- Roaming.
 - Uplink gain (9 dB): judged only by the far end, not measured.
 
 ### USSD
@@ -125,7 +144,8 @@ to sudden changes of the delay. Before, the phone could drop much of the voice, 
 all of it for about 2 seconds, although the network lost nothing. In a test call
 with such a connection it dropped 64 of 4731 frames, about 40 of them in the first
 seconds. Lost frames in
-HD calls are now hidden instead of leaving a hard gap. At the end of each call
+HD calls are now hidden instead of leaving a hard gap. Since 20261217 the buffer
+also keeps to its maximum size: before, the delay could stay too long. At the end of each call
 the log has a line `[Stop] concealed frames[..], underruns[..]`.
 
 ## What changed versus upstream
@@ -152,6 +172,8 @@ belongs to the builds up to 20261110):
   and [android_vendor_samsung_m21](https://github.com/selvent12/android_vendor_samsung_m21/commits/volte)
   - Import the `hardware/samsung` Soong namespace (libteecl)
   - m21: earpiece gain for VoIP/IMS calls at CP-call level
+  - m21: pass the answer of the NFC chip to the HAL, so it doesn't write the
+    firmware again at every start
   - m21: device overlays now override the common ones. Five m21 values were
     silently shadowed: automatic brightness (shown but useless without a light
     sensor), minimum and doze brightness, and the rounded corner radii
@@ -166,14 +188,15 @@ belongs to the builds up to 20261110):
   - Drop a stale audio route message
 - [ImsStack](https://github.com/selvent12/ImsStack/commits/volte)
   - Ask for one audio frame per packet by default
-  - (A temporary privapp entry for ImsLteGuard was added and reverted; there is
-    no other change)
+  - Fix the lost registration state after a quick service restart (two SIMs)
+  - (A temporary privapp entry for ImsLteGuard was added and reverted)
 - [ImsMedia](https://github.com/selvent12/ImsMedia/commits/volte)
   - Optional per-direction digital gain for call audio, set through
     `persist.radio.imsmedia.rx_gain_db` / `tx_gain_db` (0 to 24 dB)
   - Stop the playback before the microphone at the end of a call, let the
     jitter buffer hold a 240 ms packet, keep the player when a stream starts slowly
-  - Adapt the delay to the connection instead of dropping the voice, hide lost frames
+  - Adapt the delay to the connection instead of dropping the voice, hide lost frames,
+    keep the jitter buffer within its limits
 
 ## Build
 
@@ -194,12 +217,12 @@ The output is `out/target/product/m21/lineage-23.2-*-UNOFFICIAL-m21.zip`.
 ### Reproducible build (pinned)
 
 `m21-volte.xml` follows the branches, so it changes over time. To rebuild
-exactly `lineage-23.2-20261216-2`, use the full manifest, which fixes every
+exactly `lineage-23.2-20261217`, use the full manifest, which fixes every
 project of the tree to a commit SHA:
 
 ```bash
 repo init -u https://github.com/selvent12/m21-lineage-volte.git \
-  -m m21-full-20261216-2.xml --git-lfs
+  -m m21-full-20261217.xml --git-lfs
 repo sync -c --no-clone-bundle --no-tags
 ```
 

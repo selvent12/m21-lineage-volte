@@ -4,9 +4,9 @@
   Drop this file into .repo/local_manifests/ of a lineage-23.2 checkout.
 
   Pinned device-side projects of the tested build
-  lineage-23.2-20261215-UNOFFICIAL-m21 (release m21-volte-20261215).
+  lineage-23.2-20261217-UNOFFICIAL-m21 (release m21-volte-20261217).
   LineageOS android manifest (lineage-23.2) at 34807ee765957d43e81407d7f8cf03fdf77f7009.
-  For every project of the whole tree, use m21-full-20261215.xml instead.
+  For every project of the whole tree, use m21-full-20261217.xml instead.
 -->
 <manifest>
   <remote name="Development"
@@ -39,7 +39,7 @@
   <!-- Device trees (VoLTE changes on branch "volte") -->
   <project path="device/samsung/universal9611-common" name="android_device_samsung_universal9611-common" remote="m21volte" revision="d290960c8228df125be57e4489f65f9f99194a9d" />
   <project path="device/samsung_slsi/sepolicy" name="android_device_samsung_slsi_sepolicy" remote="los" revision="2658c386ceb4f58e78fa0e985d9a8aec073972e7" />
-  <project path="device/samsung/m21" name="android_device_samsung_m21" remote="m21volte" revision="3e6e10fa004dd2ff07096680965252526b6a2237" />
+  <project path="device/samsung/m21" name="android_device_samsung_m21" remote="m21volte" revision="6164808342cc11093fa2e9ab60f4818ab6b5d754" />
 
   <!-- Vendor trees -->
   <project path="vendor/samsung/universal9611-common" name="android_vendor_samsung_universal9611-common" remote="m21volte" clone-depth="1" revision="f728368f93b9b61a2124548ee5a1999eb48cd3c2" />
@@ -54,8 +54,8 @@
   <project path="packages/services/Telecomm" name="android_packages_services_Telecomm" remote="m21volte" groups="pdk-cw-fs,pdk-fs" revision="b686a9c6b7a9750d1791a35e40eccaf631d34167" upstream="volte-202612" />
 
   <!-- Open-source IMS stack -->
-  <project path="packages/modules/ImsStack" name="ImsStack" remote="m21volte" revision="a5115e069fcf55ea25c87b2eed0e6ee792412b2d" />
+  <project path="packages/modules/ImsStack" name="ImsStack" remote="m21volte" revision="15809a51cea02f581f83d46a974ca6084e7e66b2" />
   <remove-project name="platform/packages/modules/ImsMedia" />
-  <project path="packages/modules/ImsMedia" name="ImsMedia" remote="m21volte" revision="9e68c87f3fd714b2dba01c549887135df6d3d12e" />
+  <project path="packages/modules/ImsMedia" name="ImsMedia" remote="m21volte" revision="98e928eebf970d906809a6cf60ba5a720ca07271" />
   <project path="packages/apps/CarrierSettings" name="krazey/CarrierSettings" remote="github" revision="2d00ce6100921547482bb3ecda690ec346d64be2" upstream="main" />
 </manifest>
