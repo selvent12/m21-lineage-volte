@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Every project of lineage-23.2-20261217-2-UNOFFICIAL-m21 at the exact commit of the build.
-  repo init -u https://github.com/selvent12/m21-lineage-volte.git -m m21-full-20261217-2.xml
+  Every project of lineage-23.2-20261220-UNOFFICIAL-m21 at the exact commit of the build.
+  repo init -u https://github.com/selvent12/m21-lineage-volte.git -m m21-full-20261220.xml
 -->
 <manifest>
   <remote name="Development" fetch="https://github.com/Exynos9611Development/" revision="lineage-23.2"/>
@@ -356,7 +356,7 @@
   <project name="android_hardware_samsung_slsi-linaro_openmax" path="hardware/samsung_slsi-linaro/openmax" remote="los" revision="15ab30812af9fe39fff2ae3cd867d7e954c73881" upstream="lineage-23.2" dest-branch="lineage-23.2" groups="local::common" clone-depth="1"/>
   <project name="android_hardware_samsung_slsi_libbt" path="hardware/samsung_slsi/libbt" remote="los" revision="372d43a231237a8134b2cc4ec6659089e22f4f59" upstream="lineage-23.2" dest-branch="lineage-23.2" groups="local::common" clone-depth="1"/>
   <project name="android_hardware_samsung_slsi_nfc" path="hardware/samsung_slsi/nfc" remote="los" revision="88490b4408246e6c10ef1a6942844796f66dee5e" upstream="lineage-23.2" dest-branch="lineage-23.2" groups="local::common" clone-depth="1"/>
-  <project name="android_hardware_samsung_slsi_scsc_wifibt_wifi_hal" path="hardware/samsung_slsi/scsc_wifibt/wifi_hal" remote="los" revision="033d40050c5e23120a5dd0612270cb137a16b300" upstream="lineage-23.2" dest-branch="lineage-23.2" groups="local::common" clone-depth="1"/>
+  <project name="android_hardware_samsung_slsi_scsc_wifibt_wifi_hal" path="hardware/samsung_slsi/scsc_wifibt/wifi_hal" remote="m21volte" revision="01fb46f67ce108f6ec9bd4d44cc6d8a0518f6bfa" upstream="volte" groups="local::common" clone-depth="1"/>
   <project name="android_hardware_samsung_slsi_scsc_wifibt_wpa_supplicant_lib" path="hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_lib" remote="los" revision="cc50f101dff4b4480d810e13bea7bee1754cf01d" upstream="lineage-23.2" dest-branch="lineage-23.2" groups="local::common" clone-depth="1"/>
   <project name="android_kernel_samsung_universal9611" path="kernel/samsung/universal9611" remote="Development" revision="23f87fb36310eee5e8ec5e27a3a0cd089209cbb4" upstream="AOSP" dest-branch="AOSP" groups="local::common" clone-depth="1"/>
   <project name="android_vendor_samsung_m21" remote="m21volte" upstream="volte" path="vendor/samsung/m21" revision="3b6daf9a87f82bc7c2c9a6c0ec44e1ed34cf2cd3" groups="local::common" clone-depth="1"/>

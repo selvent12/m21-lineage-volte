@@ -4,9 +4,9 @@
   Drop this file into .repo/local_manifests/ of a lineage-23.2 checkout.
 
   Pinned device-side projects of the tested build
-  lineage-23.2-20261217-2-UNOFFICIAL-m21 (release m21-volte-20261217-2).
+  lineage-23.2-20261220-UNOFFICIAL-m21 (release m21-volte-20261220).
   LineageOS android manifest (lineage-23.2) at 34807ee765957d43e81407d7f8cf03fdf77f7009.
-  For every project of the whole tree, use m21-full-20261217-2.xml instead.
+  For every project of the whole tree, use m21-full-20261220.xml instead.
 -->
 <manifest>
   <remote name="Development"
@@ -23,7 +23,7 @@
   <project path="hardware/samsung" name="android_hardware_samsung" remote="m21volte" clone-depth="1" revision="560cc65930a3e1d277f5f2ebc72fe662cf2bb92b" upstream="volte-202612" />
   <project path="hardware/samsung_slsi/libbt" name="android_hardware_samsung_slsi_libbt" remote="los" clone-depth="1" revision="372d43a231237a8134b2cc4ec6659089e22f4f59" />
   <project path="hardware/samsung_slsi/nfc" name="android_hardware_samsung_slsi_nfc" remote="los" clone-depth="1" revision="88490b4408246e6c10ef1a6942844796f66dee5e" />
-  <project path="hardware/samsung_slsi/scsc_wifibt/wifi_hal" name="android_hardware_samsung_slsi_scsc_wifibt_wifi_hal" remote="los" clone-depth="1" revision="033d40050c5e23120a5dd0612270cb137a16b300" />
+  <project path="hardware/samsung_slsi/scsc_wifibt/wifi_hal" name="android_hardware_samsung_slsi_scsc_wifibt_wifi_hal" remote="m21volte" clone-depth="1" revision="01fb46f67ce108f6ec9bd4d44cc6d8a0518f6bfa" />
   <project path="hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_lib" name="android_hardware_samsung_slsi_scsc_wifibt_wpa_supplicant_lib" remote="los" clone-depth="1" revision="cc50f101dff4b4480d810e13bea7bee1754cf01d" />
   <project path="hardware/samsung_slsi-linaro/codec2" name="android_hardware_samsung_slsi-linaro_codec2" remote="los" clone-depth="1" revision="11c7da92a458d6e50e8e95c40d90fd2ec475b3d5" />
   <project path="hardware/samsung_slsi-linaro/config" name="android_hardware_samsung_slsi-linaro_config" remote="los" clone-depth="1" revision="3626ce714e847cae429883a612d4ec9de79389e7" />

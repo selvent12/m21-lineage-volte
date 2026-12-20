@@ -26,6 +26,7 @@ Tested on Vodafone RO (MCC/MNC 226-01), stock firmware base M215FXXS3CWK1.
 | USSD codes | work; the phone goes to 2G for the code and comes back by itself |
 | Touch haptics | fixed (were too weak) |
 | NFC | starts in about 2 s since 20261217 (see below); cards are detected, payments not tested |
+| Wi-Fi | works; a crash of the Wi-Fi service during large transfers on the local network is fixed in 20261220 (see below) |
 | Offline charging | works, shows battery percentage |
 | Screen brightness | manual only: the M21 has no light sensor (stock estimated light with the camera) |
 | GPS | works outdoors (first fix ~1 min, no A-GPS); weak indoors, same as stock |
@@ -90,6 +91,17 @@ then often hung for 90 seconds and the NFC service was restarted, up to 4 times
 per boot. The HAL now gets the answer of the chip that it needs to see the right
 firmware version.
 
+### Wi-Fi (since 20261220)
+
+The Wi-Fi service (`android.hardware.wifi-service`) could crash during large
+transfers to another device on the same network. The phone then opens a direct
+link to that device (TDLS), and the Wi-Fi HAL read the statistics of the second
+link wrong: the HAL of LineageOS reads each peer of the Samsung driver as 20
+bytes, but the driver sends 28. The service then copied up to 2 MB and crashed.
+It also read every radio statistic 8 bytes off, so the radio on time was always
+0. The HAL now reads the driver's layout and checks the length of every part.
+In a test with two direct links during a transfer the service did not crash.
+
 ### Not tested
 
 These have **not** been tested on this build. Do not rely on them without
@@ -99,13 +111,14 @@ checking yourself:
   are not allowed).
 - Moving from 4G to 2G during a call, in an area with weak LTE.
 - A real emergency alert.
-- On 20261217-2 only two incoming HD calls over Wi-Fi were checked. Outgoing
-  calls, 4G and 2G calls and two SIMs were tested on 20261217, SMS on earlier
-  builds, USSD last on 20261215.
+- 20261220 changes only the Wi-Fi HAL: it was tested with a large transfer on the
+  local network. Calls were not tested again on it. On 20261217-2 only two
+  incoming HD calls over Wi-Fi were checked. Outgoing calls, 4G and 2G calls and
+  two SIMs were tested on 20261217, SMS on earlier builds, USSD last on 20261215.
 - A 2G call right after an HD call, calls in apps such as WhatsApp.
 - Calls on both SIMs at the same time, NFC payments.
 - Calls through a Bluetooth headset.
-- A clean install of 20261217-2 (it was installed over an earlier build).
+- A clean install of 20261220 (it was installed over an earlier build).
 - Operators other than Vodafone RO (Orange, Digi, ...).
 - Roaming.
 - Microphone gain (3 dB): judged only by ear at the far end, not measured.
@@ -198,6 +211,9 @@ belongs to the builds up to 20261110):
   - m21: device overlays now override the common ones. Five m21 values were
     silently shadowed: automatic brightness (shown but useless without a light
     sensor), minimum and doze brightness, and the rounded corner radii
+- [android_hardware_samsung_slsi_scsc_wifibt_wifi_hal](https://github.com/selvent12/android_hardware_samsung_slsi_scsc_wifibt_wifi_hal/commits/volte)
+  - Read the link layer statistics of the driver with the right layout (crash
+    of the Wi-Fi service during large transfers)
 - [android_hardware_samsung](https://github.com/selvent12/android_hardware_samsung/commits/volte-202612)
   - Radio AIDL: the arguments of `setImsCallList`
   - Vibrator: don't shorten short pulses on ERM motors (weak touch haptics)
@@ -239,12 +255,12 @@ The output is `out/target/product/m21/lineage-23.2-*-UNOFFICIAL-m21.zip`.
 ### Reproducible build (pinned)
 
 `m21-volte.xml` follows the branches, so it changes over time. To rebuild
-exactly `lineage-23.2-20261217-2`, use the full manifest, which fixes every
+exactly `lineage-23.2-20261220`, use the full manifest, which fixes every
 project of the tree to a commit SHA:
 
 ```bash
 repo init -u https://github.com/selvent12/m21-lineage-volte.git \
-  -m m21-full-20261217-2.xml --git-lfs
+  -m m21-full-20261220.xml --git-lfs
 repo sync -c --no-clone-bundle --no-tags
 ```
 
