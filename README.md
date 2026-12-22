@@ -17,7 +17,7 @@ Tested on Vodafone RO (MCC/MNC 226-01), stock firmware base M215FXXS3CWK1.
 | IMS registration (VoLTE) | works |
 | Calls over IMS, outgoing and incoming (AMR-WB) | work |
 | Emergency alerts (RO-Alert, cell broadcast) | **broken up to 20261215**; fixed in 20261216, not yet confirmed by a real alert |
-| Two active SIMs | calls work on both since 20261217 (see below) |
+| Two active SIMs | calls work on both since 20261217; call tuning with two SIMs fixed in 20261222, not tested (see below) |
 | SMS over IMS, send and receive | works |
 | VoWiFi (Wi-Fi calling) | works |
 | Call audio on earpiece and loudspeaker | Samsung's own call tuning since 20261217-2 (see below); earlier builds distort the voice at high volume |
@@ -84,6 +84,13 @@ service of a slot restarts quickly. On 20261217 both SIMs registered over Wi-Fi
 and over 4G, and calls worked on both. The race itself was not caught again in
 the tests, so please report a SIM that stays without VoLTE.
 
+**Call tuning with two SIMs (20261222):** the audio HAL has one setting for the
+band (narrowband or wideband) for both SIMs. A call ringing on one SIM during a
+conversation on the other set the band of the ringing call, and the band was not
+set back when that call ended. The band now comes from the active call on either
+SIM, and from a ringing call only when no call is active. Checked in a code
+review, **not tested on a phone**.
+
 ### NFC (since 20261217)
 
 Earlier builds rewrote the firmware of the NFC chip at every NFC start. The start
@@ -102,6 +109,21 @@ It also read every radio statistic 8 bytes off, so the radio on time was always
 0. The HAL now reads the driver's layout and checks the length of every part.
 In a test with two direct links during a transfer the service did not crash.
 
+### Kernel security (since 20261222)
+
+The kernel is Linux 4.14 (`4.14.364-openela`). The OpenELA project, which kept
+4.14 alive after its end of life, has published nothing since March 2026. We
+compared the main kernel CVEs of 2026 and those used in attacks on Android with
+the source and the options of the kernel we build:
+
+| | CVE |
+|---|---|
+| Fixed in 20261222 | CVE-2026-43499 "GhostLock" (PI futexes: any app could take over the phone; upstream `3bfdc63936dd` with its follow-up `40a25d59e85b`), CVE-2025-38352 (CPU timers, used in attacks on Android; upstream `f90fff1e152d`) |
+| Already fixed | CVE-2024-53104 (USB cameras, not built), CVE-2024-50302 (HID), CVE-2024-53150 and CVE-2024-53197 (USB sound), CVE-2024-36971 (network routes) |
+| Open | CVE-2026-99288 "NoisyTCP": someone on the network can make the phone restart |
+| Not reachable | Copy Fail, Dirty Wrap, Fragnesia, Bad Epoll, nf_tables bugs: the parts they need are not built (crypto sockets, kernel TLS, user namespaces, nf_tables), or came with later kernels; 4.14 has no io_uring |
+| Not checked | Dirty Frag (IPsec), the GPU (Mali) and Samsung drivers, and all other CVEs of 4.14 |
+
 ### Not tested
 
 These have **not** been tested on this build. Do not rely on them without
@@ -111,14 +133,16 @@ checking yourself:
   are not allowed).
 - Moving from 4G to 2G during a call, in an area with weak LTE.
 - A real emergency alert.
-- 20261220 changes only the Wi-Fi HAL: it was tested with a large transfer on the
-  local network. Calls were not tested again on it. On 20261217-2 only two
-  incoming HD calls over Wi-Fi were checked. Outgoing calls, 4G and 2G calls and
-  two SIMs were tested on 20261217, SMS on earlier builds, USSD last on 20261215.
+- **20261222 was not tested at all**: it was installed on one M21 over 20261220
+  and started, with SELinux enforcing, VoLTE (Wi-Fi calling) registered and
+  Wi-Fi working; no call was made. 20261220 was tested with a large transfer on
+  the local network. On 20261217-2 only two incoming HD calls over Wi-Fi were
+  checked. Outgoing calls, 4G and 2G calls and two SIMs were tested on 20261217,
+  SMS on earlier builds, USSD last on 20261215.
 - A 2G call right after an HD call, calls in apps such as WhatsApp.
 - Calls on both SIMs at the same time, NFC payments.
 - Calls through a Bluetooth headset.
-- A clean install of 20261220 (it was installed over an earlier build).
+- A clean install of 20261222 (it was installed over an earlier build).
 - Operators other than Vodafone RO (Orange, Digi, ...).
 - Roaming.
 - Microphone gain (3 dB): judged only by ear at the far end, not measured.
@@ -193,7 +217,7 @@ belongs to the builds up to 20261110):
   - sepolicy: defined the missing `proc_irq` type
   - Default ImsMedia call gain (`persist.radio.imsmedia.{rx,tx}_gain_db`, 3/3 dB)
   - ImsModemBridge: tell the modem about the IMS registration and calls, and the
-    audio HAL about the calls
+    audio HAL about the calls; keep the band of the active call with two SIMs
   - ImsLteGuard: keep VoLTE on LTE, fall back to 2G where needed (off by default)
   - 8 call volume steps, as on stock
   - tinymix on userdebug builds
@@ -219,7 +243,7 @@ belongs to the builds up to 20261110):
   - Vibrator: don't shorten short pulses on ERM motors (weak touch haptics)
 - [android_frameworks_opt_telephony](https://github.com/selvent12/android_frameworks_opt_telephony/commits/volte-202612)
   - Ask the modem for the current calls after a handover to 2G
-  - Remove the Samsung header from cell broadcast messages
+  - Remove the Samsung header from cell broadcast messages, with tests
   - Announce circuit-switched USSD requests to ImsLteGuard and wait for 2G
 - [android_packages_services_Telecomm](https://github.com/selvent12/android_packages_services_Telecomm/commits/volte-202612)
   - Drop a stale audio route message
@@ -235,6 +259,10 @@ belongs to the builds up to 20261110):
   - Adapt the delay to the connection instead of dropping the voice, hide lost frames,
     keep the jitter buffer within its limits
   - Skip the voice that piled up while the output device changed
+  - Limits for unusual network data in the jitter buffer and the voice decoder
+- [android_kernel_samsung_universal9611](https://github.com/selvent12/android_kernel_samsung_universal9611/commits/volte)
+  (copy of the Exynos9611Development kernel)
+  - Fixes for CVE-2026-43499 (GhostLock) and CVE-2025-38352, from upstream Linux
 
 ## Build
 
@@ -255,12 +283,12 @@ The output is `out/target/product/m21/lineage-23.2-*-UNOFFICIAL-m21.zip`.
 ### Reproducible build (pinned)
 
 `m21-volte.xml` follows the branches, so it changes over time. To rebuild
-exactly `lineage-23.2-20261220`, use the full manifest, which fixes every
+exactly `lineage-23.2-20261222`, use the full manifest, which fixes every
 project of the tree to a commit SHA:
 
 ```bash
 repo init -u https://github.com/selvent12/m21-lineage-volte.git \
-  -m m21-full-20261220.xml --git-lfs
+  -m m21-full-20261222.xml --git-lfs
 repo sync -c --no-clone-bundle --no-tags
 ```
 

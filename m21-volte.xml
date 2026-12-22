@@ -29,7 +29,7 @@
   <project path="hardware/samsung_slsi-linaro/interfaces" name="android_hardware_samsung_slsi-linaro_interfaces" remote="los" clone-depth="1" />
 
   <!-- Kernel -->
-  <project path="kernel/samsung/universal9611" name="android_kernel_samsung_universal9611" remote="Development" revision="AOSP" clone-depth="1" />
+  <project path="kernel/samsung/universal9611" name="android_kernel_samsung_universal9611" remote="m21volte" clone-depth="1" />
 
   <!-- Device trees (VoLTE changes on branch "volte") -->
   <project path="device/samsung/universal9611-common" name="android_device_samsung_universal9611-common" remote="m21volte" />

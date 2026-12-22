@@ -4,9 +4,9 @@
   Drop this file into .repo/local_manifests/ of a lineage-23.2 checkout.
 
   Pinned device-side projects of the tested build
-  lineage-23.2-20261220-UNOFFICIAL-m21 (release m21-volte-20261220).
+  lineage-23.2-20261222-UNOFFICIAL-m21 (release m21-volte-20261222).
   LineageOS android manifest (lineage-23.2) at 34807ee765957d43e81407d7f8cf03fdf77f7009.
-  For every project of the whole tree, use m21-full-20261220.xml instead.
+  For every project of the whole tree, use m21-full-20261222.xml instead.
 -->
 <manifest>
   <remote name="Development"
@@ -34,10 +34,10 @@
   <project path="hardware/samsung_slsi-linaro/interfaces" name="android_hardware_samsung_slsi-linaro_interfaces" remote="los" clone-depth="1" revision="a23ed82b3f3859aa9e0207036b0d0e98119b959b" />
 
   <!-- Kernel -->
-  <project path="kernel/samsung/universal9611" name="android_kernel_samsung_universal9611" remote="Development" clone-depth="1" revision="23f87fb36310eee5e8ec5e27a3a0cd089209cbb4" upstream="AOSP" />
+  <project path="kernel/samsung/universal9611" name="android_kernel_samsung_universal9611" remote="m21volte" clone-depth="1" revision="d5b9b3c9587d23da9982dec28c633d9d88da86ee" upstream="volte" />
 
   <!-- Device trees (VoLTE changes on branch "volte") -->
-  <project path="device/samsung/universal9611-common" name="android_device_samsung_universal9611-common" remote="m21volte" revision="903e94220bfb55e2c9de7dbbf49079f34935bdc7" />
+  <project path="device/samsung/universal9611-common" name="android_device_samsung_universal9611-common" remote="m21volte" revision="8d9d6c65ec2fd6c514175afaef37a3fa5c609faf" />
   <project path="device/samsung_slsi/sepolicy" name="android_device_samsung_slsi_sepolicy" remote="los" revision="2658c386ceb4f58e78fa0e985d9a8aec073972e7" />
   <project path="device/samsung/m21" name="android_device_samsung_m21" remote="m21volte" revision="b7972a2a3bd0090f49185ef1a2c33076a1c8f5c5" />
 
@@ -47,7 +47,7 @@
 
   <!-- Telephony framework: USSD and SRVCC changes -->
   <remove-project name="LineageOS/android_frameworks_opt_telephony" />
-  <project path="frameworks/opt/telephony" name="android_frameworks_opt_telephony" remote="m21volte" groups="pdk,sysui-studio" revision="dff1f0bc0c759b9c2fba09b3d777d80068d9f461" upstream="volte-202612" />
+  <project path="frameworks/opt/telephony" name="android_frameworks_opt_telephony" remote="m21volte" groups="pdk,sysui-studio" revision="92437d8f71324ebf8e398c180779b62cdfec0063" upstream="volte-202612" />
 
   <!-- Telecom: drop a stale audio route message -->
   <remove-project name="LineageOS/android_packages_services_Telecomm" />
@@ -56,6 +56,6 @@
   <!-- Open-source IMS stack -->
   <project path="packages/modules/ImsStack" name="ImsStack" remote="m21volte" revision="15809a51cea02f581f83d46a974ca6084e7e66b2" />
   <remove-project name="platform/packages/modules/ImsMedia" />
-  <project path="packages/modules/ImsMedia" name="ImsMedia" remote="m21volte" revision="1a3bbd6c16b6140ee875c1b9da246730f13165f2" />
+  <project path="packages/modules/ImsMedia" name="ImsMedia" remote="m21volte" revision="fffb037bb9c66ba53bef968b19293d619e834b9a" />
   <project path="packages/apps/CarrierSettings" name="krazey/CarrierSettings" remote="github" revision="2d00ce6100921547482bb3ecda690ec346d64be2" upstream="main" />
 </manifest>
